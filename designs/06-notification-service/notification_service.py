@@ -88,6 +88,8 @@ class NotificationService:
 
     def notify(self, idempotency_key: str, channel: str) -> str:
         """POST /notifications. A retry with the same key gets the same notification ID."""
+        if channel not in self.providers:
+            raise ValueError(f"unknown channel: {channel!r}")
         if not self.api_keys:
             return self._create(channel)
         return self._requests.handle(idempotency_key, {"channel": channel},

@@ -77,6 +77,13 @@ class ApiTest(unittest.TestCase):
         service, _, _ = make(api_keys=False)
         self.assertNotEqual(service.notify("order-1", "sms"), service.notify("order-1", "sms"))
 
+    def test_unknown_channel_raises_value_error_without_recording_or_queuing(self) -> None:
+        service, _, _ = make()
+        with self.assertRaises(ValueError):
+            service.notify("order-1", "emial")
+        self.assertEqual(service.pending(), 0)
+        self.assertEqual(service.created, {})
+
 
 class WorkerTest(unittest.TestCase):
     def test_nothing_to_do_returns_none(self) -> None:
