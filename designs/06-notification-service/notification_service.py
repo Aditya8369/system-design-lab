@@ -145,6 +145,15 @@ class NotificationService:
                 self._later(note, self._plan[note][self.attempts[note] - 1])
             self.queue.delete(job.receipt)
             return TIMEOUT_SECONDS
+        except Exception:
+            if permit:
+                breaker.release(permit, failed=True)
+            if self.attempts[note] >= MAX_ATTEMPTS:
+                self.dead_letters.send(note)
+            else:
+                self._later(note, self._plan[note][self.attempts[note] - 1])
+            self.queue.delete(job.receipt)
+            return SEND_SECONDS
         if permit:
             breaker.release(permit, failed=False)
         if not crashes():  # a crash before the ack: the job comes back after 30 s
