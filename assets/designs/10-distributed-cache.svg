@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-label="Distributed cache architecture and measured results. Clients route keys through HashRing.nodes_for (chapter 03) to two distinct LRUCache nodes (chapter 02) with TTL expiry and versioned tombstones, backed by a versioned Database (chapter 20). When cache-1 dies, reads fail over to cache-2. During a stale value race, a delete writes a version-2 tombstone that blocks a slow reader carrying version 1. Measured results: with 1 dead node, hit rate is 82.9% with 1 copy and 100.0% with 2 copies; across 200 stale races, stale reads drop from 200 to 0; for a hot key taking 45% of reads, the busiest node drops from 5,278 reads (3.17x fair share) to 1,829 reads (1.10x).">
+<defs>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FFB224"/></marker>
+<marker id="cm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF5A4E"/></marker>
+</defs>
+<rect width="900" height="540" rx="12" fill="#0B0D10" stroke="#262B33" stroke-width="1.5"/>
+<g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<text x="40" y="42" font-size="20" fill="#ECE8E1" font-weight="700">Distributed cache: TTL, two copies, tombstones and hot keys</text>
+<text x="40" y="68" font-size="14" fill="#8B919B">Built from LRUCache (ch 02), HashRing.nodes_for (ch 03), and Database / simulate_hot_key (ch 20).</text>
+
+<rect x="40" y="102" width="150" height="72" rx="7" fill="#12151A" stroke="#ECE8E1" stroke-width="1.5"/>
+<text x="115" y="132" font-size="15" fill="#ECE8E1" text-anchor="middle" font-weight="700">clients</text>
+<text x="115" y="156" font-size="14" fill="#8B919B" text-anchor="middle">get / set / delete</text>
+
+<line x1="192" y1="138" x2="246" y2="138" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+
+<rect x="248" y="96" width="210" height="84" rx="7" fill="#12151A" stroke="#FFB224" stroke-width="1.8"/>
+<text x="353" y="126" font-size="15" fill="#ECE8E1" text-anchor="middle" font-weight="700">HashRing (ch 03)</text>
+<text x="353" y="149" font-size="14" fill="#FFB224" text-anchor="middle">nodes_for(key, 2)</text>
+<text x="353" y="169" font-size="14" fill="#8B919B" text-anchor="middle">distinct replicas</text>
+
+<line x1="460" y1="120" x2="532" y2="112" stroke="#FF5A4E" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#cm)"/>
+<line x1="460" y1="158" x2="532" y2="174" stroke="#FFB224" stroke-width="2.2" marker-end="url(#am)"/>
+<text x="496" y="106" font-size="14" fill="#FF5A4E" text-anchor="middle">down</text>
+<text x="496" y="190" font-size="14" fill="#FFB224" text-anchor="middle">failover</text>
+
+<rect x="534" y="88" width="160" height="58" rx="7" fill="#12151A" stroke="#FF5A4E" stroke-width="2"/>
+<text x="614" y="113" font-size="15" fill="#ECE8E1" text-anchor="middle">cache-1 (LRU)</text>
+<text x="614" y="135" font-size="14" fill="#FF5A4E" text-anchor="middle">primary dead</text>
+
+<rect x="534" y="156" width="160" height="58" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="2"/>
+<text x="614" y="181" font-size="15" fill="#ECE8E1" text-anchor="middle">cache-2 (LRU)</text>
+<text x="614" y="203" font-size="14" fill="#3DD6B5" text-anchor="middle">replica hit (TTL)</text>
+
+<line x1="696" y1="185" x2="732" y2="185" stroke="#8B919B" stroke-width="1.8"/>
+<rect x="734" y="104" width="126" height="96" rx="7" fill="#12151A" stroke="#262B33" stroke-width="1.8"/>
+<text x="797" y="134" font-size="15" fill="#ECE8E1" text-anchor="middle" font-weight="700">Database</text>
+<text x="797" y="156" font-size="14" fill="#8B919B" text-anchor="middle">(ch 20)</text>
+<text x="797" y="180" font-size="14" fill="#3DD6B5" text-anchor="middle">versioned</text>
+
+<line x1="40" y1="234" x2="860" y2="234" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="262" font-size="16" fill="#ECE8E1" font-weight="700">Stopping the stale value race with versioned tombstones</text>
+
+<rect x="40" y="278" width="250" height="62" rx="7" fill="#12151A" stroke="#262B33" stroke-width="1.5"/>
+<text x="165" y="304" font-size="14" fill="#FFB224" text-anchor="middle" font-weight="700">1. slow reader misses</text>
+<text x="165" y="326" font-size="14" fill="#ECE8E1" text-anchor="middle">reads DB: '100' (v1)</text>
+
+<line x1="292" y1="309" x2="322" y2="309" stroke="#FFB224" stroke-width="2" marker-end="url(#am)"/>
+
+<rect x="324" y="278" width="252" height="62" rx="7" fill="#12151A" stroke="#3DD6B5" stroke-width="1.8"/>
+<text x="450" y="304" font-size="14" fill="#3DD6B5" text-anchor="middle" font-weight="700">2. writer updates DB</text>
+<text x="450" y="326" font-size="14" fill="#ECE8E1" text-anchor="middle">'200' (v2) + tombstone v2</text>
+
+<line x1="578" y1="309" x2="608" y2="309" stroke="#FF5A4E" stroke-width="2" marker-end="url(#cm)"/>
+
+<rect x="610" y="278" width="250" height="62" rx="7" fill="#12151A" stroke="#FF5A4E" stroke-width="1.8"/>
+<text x="735" y="304" font-size="14" fill="#FF5A4E" text-anchor="middle" font-weight="700">3. slow set('100', v1)</text>
+<text x="735" y="326" font-size="14" fill="#ECE8E1" text-anchor="middle">blocked (v1 &lt; v2)</text>
+
+<line x1="40" y1="364" x2="860" y2="364" stroke="#262B33" stroke-width="1.5"/>
+<text x="40" y="392" font-size="16" fill="#ECE8E1" font-weight="700">Measured demo results (6 nodes, seed 42)</text>
+
+<text x="40" y="426" font-size="14" fill="#ECE8E1">1 dead node hit rate</text>
+<text x="225" y="426" font-size="14" fill="#8B919B">1 copy</text>
+<rect x="290" y="410" width="116" height="20" rx="3" fill="#FF5A4E"/>
+<text x="414" y="426" font-size="14" fill="#ECE8E1" font-weight="700">82.9%</text>
+<text x="530" y="426" font-size="14" fill="#8B919B">2 copies</text>
+<rect x="602" y="410" width="140" height="20" rx="3" fill="#3DD6B5"/>
+<text x="750" y="426" font-size="14" fill="#ECE8E1" font-weight="700">100.0%</text>
+
+<text x="40" y="466" font-size="14" fill="#ECE8E1">200 stale races</text>
+<text x="225" y="466" font-size="14" fill="#8B919B">no fix</text>
+<rect x="290" y="450" width="116" height="20" rx="3" fill="#FF5A4E"/>
+<text x="414" y="466" font-size="14" fill="#ECE8E1" font-weight="700">200 stale</text>
+<text x="530" y="466" font-size="14" fill="#8B919B">fixed</text>
+<rect x="602" y="450" width="4" height="20" rx="2" fill="#3DD6B5"/>
+<text x="614" y="466" font-size="14" fill="#ECE8E1" font-weight="700">0 stale</text>
+
+<text x="40" y="506" font-size="14" fill="#ECE8E1">Hot key busiest node</text>
+<text x="225" y="506" font-size="14" fill="#8B919B">normal</text>
+<rect x="290" y="490" width="116" height="20" rx="3" fill="#FF5A4E"/>
+<text x="414" y="506" font-size="14" fill="#ECE8E1" font-weight="700">5,278 (3.17x)</text>
+<text x="530" y="506" font-size="14" fill="#8B919B">6 nodes</text>
+<rect x="602" y="490" width="48" height="20" rx="3" fill="#3DD6B5"/>
+<text x="658" y="506" font-size="14" fill="#ECE8E1" font-weight="700">1,829 (1.10x)</text>
+</g>
+</svg>
