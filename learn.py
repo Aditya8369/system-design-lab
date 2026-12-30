@@ -28,6 +28,9 @@ def lessons() -> dict[str, Path]:
 
 
 def resolve_lesson(selection: str, available: dict[str, Path]) -> Path:
+    selection = selection.strip().replace("\\", "/").rstrip("/")
+    while selection.startswith("./"):
+        selection = selection[2:]
     # Short IDs refer to chapters (03) or explicitly to designs (designs/03).
     prefix, _, number = selection.rpartition("/")
     short_id = f"{prefix + '/' if prefix else ''}{number.zfill(2)}"

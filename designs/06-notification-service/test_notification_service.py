@@ -185,6 +185,35 @@ class BreakerTest(unittest.TestCase):
         self.assertEqual(len(service.dead_letters), 0)
         self.assertEqual(len(sms.sent), 12)
 
+    def test_an_unexpected_error_releases_a_half_open_permit_and_retries(self) -> None:
+        clock = FakeClock()
+
+        class FlakyProvider(Provider):
+            def __init__(self) -> None:
+                super().__init__(clock, (0.0, 0.0), 0.0, random.Random(0))
+                self.calls = 0
+
+            def send(self, key: str, notification: str) -> None:
+                self.calls += 1
+                if self.calls <= 5:
+                    raise ProviderTimeout(key)
+                if self.calls == 6:
+                    raise ConnectionError("reset")
+                super().send(key, notification)
+
+        provider = FlakyProvider()
+        breaker = CircuitBreaker(open_seconds=5.0, clock=clock)
+        service = NotificationService({"sms": provider}, clock, random.Random(1),
+                                      breakers={"sms": breaker})
+        for i in range(10):
+            service.notify(f"order-{i}", "sms")
+
+        drain(service, clock, seconds=600.0)
+
+        self.assertNotEqual(breaker.state.value, "half-open")
+        self.assertEqual(service.pending(), 0)
+        self.assertEqual(len(service.dead_letters), 0)
+
 
 class DuplicateTest(unittest.TestCase):
     def test_a_lost_reply_is_retried_without_a_second_message(self) -> None:

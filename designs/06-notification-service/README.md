@@ -29,12 +29,12 @@ The provider simulation, the worker and the retry list are this design's own cod
 
 ## The code
 
-All in [notification_service.py](notification_service.py), 150 lines:
+All in [notification_service.py](notification_service.py), 161 lines:
 
 - [Lines 29 to 34](notification_service.py#L29-L34) put the three chapter folders on the import path and import them. If a chapter fixes a bug, this design gets the fix too.
 - [`Provider.send`](notification_service.py#L57-L66): the simulated provider. A call during the outage window is lost and sends nothing. Otherwise it sends, unless it has already seen this key, and then 10% of the time the reply is lost: the message went out and the caller never hears. The caller can't tell those two timeouts apart.
 - [`notify`](notification_service.py#L89-L96) and [`_create`](notification_service.py#L98-L106): the API runs `_create` through chapter 13's store, so a retry gets the same notification ID. `_create` also plans the notification's retry delays up front, then queues it.
-- [`work`](notification_service.py#L114-L152): the worker. When the breaker is open, [lines 128 to 130](notification_service.py#L128-L130) are the point of the design: no call, no attempt spent, the job parked, the worker free at once. The key decision for retries is [line 135](notification_service.py#L135): the provider key is the notification ID, the same on every attempt. A timeout sends the job to the retry list ([line 145](notification_service.py#L145)) or, on the sixth failure, to the dead letters ([line 143](notification_service.py#L143)). A worker that dies after sending, before [the ack](notification_service.py#L150), leaves the job to come back, and the key stops the second send.
+- [`work`](notification_service.py#L114-L161): the worker. When the breaker is open, [lines 128 to 130](notification_service.py#L128-L130) are the point of the design: no call, no attempt spent, the job parked, the worker free at once. The key decision for retries is [line 135](notification_service.py#L135): the provider key is the notification ID, the same on every attempt. A timeout sends the job to the retry list ([line 145](notification_service.py#L145)) or, on the sixth failure, to the dead letters ([line 143](notification_service.py#L143)). An unexpected provider error also releases the permit and follows the retry or dead-letter path ([lines 148 to 156](notification_service.py#L148-L156)). A worker that dies after sending, before [the ack](notification_service.py#L159-L160), leaves the job to come back, and the key stops the second send.
 
 ## Run it
 

@@ -70,6 +70,18 @@ class LearnTest(unittest.TestCase):
                 self.assertIn("Unknown lesson", stderr.getvalue())
                 run.assert_not_called()
 
+    def test_folder_separators_are_normalized(self) -> None:
+        available = learn.lessons()
+        for selection in (
+            "03-consistent-hashing/",
+            "designs/01/",
+            ".\\03-consistent-hashing\\",
+        ):
+            with self.subTest(selection=selection):
+                expected = (ROOT / "03-consistent-hashing" if not selection.startswith("designs")
+                            else ROOT / "designs" / "01-url-shortener")
+                self.assertEqual(learn.resolve_lesson(selection, available), expected)
+
     @mock.patch.object(learn, "test", return_value=0)
     def test_test_without_a_lesson_still_runs_everything(self, test: mock.Mock) -> None:
         self.assertEqual(learn.main(["test"]), 0)
