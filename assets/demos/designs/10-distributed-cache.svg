@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 822 582" width="822" height="582" role="img" aria-label="Terminal running python demo.py">
+<style>text{font-family:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace;font-size:13px;white-space:pre}.l{opacity:0}@media (prefers-reduced-motion:reduce){*{animation:none!important}.l{opacity:1}.t{display:none}}@keyframes type{0%{transform:translateX(0)}12.71%,100%{transform:translateX(126px)}}.t{animation:type 9.44s steps(16) infinite}@keyframes a0{0%,12.71%{opacity:0}13.24%,96.82%{opacity:1}100%{opacity:0}}.a0{animation:a0 9.44s linear infinite}@keyframes a1{0%,13.98%{opacity:0}14.51%,96.82%{opacity:1}100%{opacity:0}}.a1{animation:a1 9.44s linear infinite}@keyframes a2{0%,15.25%{opacity:0}15.78%,96.82%{opacity:1}100%{opacity:0}}.a2{animation:a2 9.44s linear infinite}@keyframes a3{0%,16.53%{opacity:0}17.06%,96.82%{opacity:1}100%{opacity:0}}.a3{animation:a3 9.44s linear infinite}@keyframes a4{0%,17.80%{opacity:0}18.33%,96.82%{opacity:1}100%{opacity:0}}.a4{animation:a4 9.44s linear infinite}@keyframes a5{0%,19.07%{opacity:0}19.60%,96.82%{opacity:1}100%{opacity:0}}.a5{animation:a5 9.44s linear infinite}@keyframes a6{0%,20.34%{opacity:0}20.87%,96.82%{opacity:1}100%{opacity:0}}.a6{animation:a6 9.44s linear infinite}@keyframes a7{0%,21.61%{opacity:0}22.14%,96.82%{opacity:1}100%{opacity:0}}.a7{animation:a7 9.44s linear infinite}@keyframes a8{0%,22.88%{opacity:0}23.41%,96.82%{opacity:1}100%{opacity:0}}.a8{animation:a8 9.44s linear infinite}@keyframes a9{0%,24.15%{opacity:0}24.68%,96.82%{opacity:1}100%{opacity:0}}.a9{animation:a9 9.44s linear infinite}@keyframes a10{0%,25.42%{opacity:0}25.95%,96.82%{opacity:1}100%{opacity:0}}.a10{animation:a10 9.44s linear infinite}@keyframes a11{0%,26.69%{opacity:0}27.22%,96.82%{opacity:1}100%{opacity:0}}.a11{animation:a11 9.44s linear infinite}@keyframes a12{0%,27.97%{opacity:0}28.50%,96.82%{opacity:1}100%{opacity:0}}.a12{animation:a12 9.44s linear infinite}@keyframes a13{0%,29.24%{opacity:0}29.77%,96.82%{opacity:1}100%{opacity:0}}.a13{animation:a13 9.44s linear infinite}@keyframes a14{0%,30.51%{opacity:0}31.04%,96.82%{opacity:1}100%{opacity:0}}.a14{animation:a14 9.44s linear infinite}@keyframes a15{0%,31.78%{opacity:0}32.31%,96.82%{opacity:1}100%{opacity:0}}.a15{animation:a15 9.44s linear infinite}@keyframes a16{0%,33.05%{opacity:0}33.58%,96.82%{opacity:1}100%{opacity:0}}.a16{animation:a16 9.44s linear infinite}@keyframes a17{0%,34.32%{opacity:0}34.85%,96.82%{opacity:1}100%{opacity:0}}.a17{animation:a17 9.44s linear infinite}@keyframes a18{0%,35.59%{opacity:0}36.12%,96.82%{opacity:1}100%{opacity:0}}.a18{animation:a18 9.44s linear infinite}@keyframes a19{0%,36.86%{opacity:0}37.39%,96.82%{opacity:1}100%{opacity:0}}.a19{animation:a19 9.44s linear infinite}@keyframes a20{0%,38.14%{opacity:0}38.67%,96.82%{opacity:1}100%{opacity:0}}.a20{animation:a20 9.44s linear infinite}@keyframes a21{0%,39.41%{opacity:0}39.94%,96.82%{opacity:1}100%{opacity:0}}.a21{animation:a21 9.44s linear infinite}@keyframes a22{0%,40.68%{opacity:0}41.21%,96.82%{opacity:1}100%{opacity:0}}.a22{animation:a22 9.44s linear infinite}@keyframes a23{0%,41.95%{opacity:0}42.48%,96.82%{opacity:1}100%{opacity:0}}.a23{animation:a23 9.44s linear infinite}@keyframes a24{0%,43.22%{opacity:0}43.75%,96.82%{opacity:1}100%{opacity:0}}.a24{animation:a24 9.44s linear infinite}@keyframes a25{0%,44.49%{opacity:0}45.02%,96.82%{opacity:1}100%{opacity:0}}.a25{animation:a25 9.44s linear infinite}@keyframes a26{0%,45.76%{opacity:0}46.29%,96.82%{opacity:1}100%{opacity:0}}.a26{animation:a26 9.44s linear infinite}</style>
+<rect width="822" height="582" rx="10" fill="#0B0D10" stroke="#2A313B" stroke-width="1.5"/>
+<path d="M0,10 a10,10 0 0 1 10,-10 h802 a10,10 0 0 1 10,10 v18 h-822 z" fill="#151A21"/>
+<circle cx="18" cy="14" r="5" fill="#FF5A4E"/><circle cx="36" cy="14" r="5" fill="#FFB224"/><circle cx="54" cy="14" r="5" fill="#3DD6B5"/>
+<text x="411.0" y="18" fill="#8B919B" text-anchor="middle" font-size="12">python demo.py</text>
+<text x="24" y="58" fill="#FFB224">$ python demo.py</text>
+<rect class="t" x="23" y="44" width="126px" height="20" fill="#0B0D10"/>
+<text class="l a0" x="24" y="76" fill="#ECE8E1">SIMULATION: distributed cache on 6 nodes (chapters 02, 03 and 20)</text>
+<text class="l a1" x="24" y="94" fill="#ECE8E1"></text>
+<text class="l a2" x="24" y="112" fill="#ECE8E1">[1/4] 1 node(s) die after warming 600 keys (6000 reads, TTL 60 s)</text>
+<text class="l a3" x="24" y="130" fill="#ECE8E1">      replication     hit rate   failover reads   hits after TTL</text>
+<text class="l a4" x="24" y="148" fill="#ECE8E1">      1 copy             82.9%                0                0</text>
+<text class="l a5" x="24" y="166" fill="#ECE8E1">      2 copies          100.0%             1035                0</text>
+<text class="l a6" x="24" y="184" fill="#ECE8E1"></text>
+<text class="l a7" x="24" y="202" fill="#ECE8E1">[2/4] Stale value race: slow reader writes v1 after update+delete (200 runs)</text>
+<text class="l a8" x="24" y="220" fill="#ECE8E1">      one trace without fix: next reader sees &#x27;100&#x27; (expected &#x27;200&#x27;)</text>
+<text class="l a9" x="24" y="238" fill="#ECE8E1">      one trace with fix:    next reader sees &#x27;200&#x27; (2 replica writes blocked)</text>
+<text class="l a10" x="24" y="256" fill="#ECE8E1">      200 races without fix:   200 stale reads</text>
+<text class="l a11" x="24" y="274" fill="#ECE8E1">      200 races with fix:        0 stale reads (400 replica writes blocked)</text>
+<text class="l a12" x="24" y="292" fill="#ECE8E1"></text>
+<text class="l a13" x="24" y="310" fill="#ECE8E1">[3/4] Hot key gets 45% of 10000 reads (fair share: 1667 reads/node)</text>
+<text class="l a14" x="24" y="328" fill="#ECE8E1">      strategy                      busiest node   reads   vs fair share</text>
+<text class="l a15" x="24" y="346" fill="#ECE8E1">      normal (2 copies, primary)    cache-3         5278         3.17x</text>
+<text class="l a16" x="24" y="364" fill="#ECE8E1">      hot key on 6 node(s)          cache-2         1829         1.10x</text>
+<text class="l a17" x="24" y="382" fill="#ECE8E1"></text>
+<text class="l a18" x="24" y="400" fill="#ECE8E1">[4/4] When a hot key&#x27;s TTL expires (chapter 20 simulate_hot_key)</text>
+<text class="l a19" x="24" y="418" fill="#ECE8E1">      defence          db loads   requests waited</text>
+<text class="l a20" x="24" y="436" fill="#ECE8E1">      naive                40                40</text>
+<text class="l a21" x="24" y="454" fill="#ECE8E1">      single-flight         1                40</text>
+<text class="l a22" x="24" y="472" fill="#ECE8E1">      xfetch                1                 1</text>
+<text class="l a23" x="24" y="490" fill="#ECE8E1"></text>
+<text class="l a24" x="24" y="508" fill="#FFB224">RESULT: with 1 node(s) down, 2 copies kept the hit rate at 100.0% vs 82.9% with 1 copy.</text>
+<text class="l a25" x="24" y="526" fill="#FFB224">        Versioned tombstones cut stale reads from 200 to 0 in 200 races, and spreading the hot key</text>
+<text class="l a26" x="24" y="544" fill="#FFB224">        across 6 node(s) cut the busiest node&#x27;s load from 5278 to 1829 reads.</text>
+</svg>

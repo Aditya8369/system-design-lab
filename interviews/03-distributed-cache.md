@@ -2,6 +2,8 @@
 
 > "Design a distributed in-memory cache, like a Memcached or Redis cluster, for our services."
 
+Want to see the core of this design run? [Design 10: distributed cache](../designs/10-distributed-cache/) keeps two copies of each key with TTLs, survives a dead node at 100.0% hit rate (vs 82.9% with one copy), stops the stale-value race after a delete with versioned tombstones, and spreads a hot key across all nodes.
+
 ## 1. Clarify (5 min)
 
 - **What's cached?** *Database query results and rendered objects, about 1 KB each.*
