@@ -25,7 +25,7 @@ After causal update A -> B: [('alice-v2', '{A:1, B:1}')]
 
 == Part 3: Concurrent Writes & Sibling Reconciliation ==
 Concurrent siblings on A: [({'python'}, '{A:1}'), ({'distributed'}, '{B:1}')]
-After reconcile on A: [({'python', 'distributed'}, '{A:2, B:1}')]
+After reconcile on A: [(['distributed', 'python'], '{A:2, B:1}')]
 ```
 <!-- demo-output:end -->
 

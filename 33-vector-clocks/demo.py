@@ -50,7 +50,7 @@ def part_3_concurrent_and_reconcile() -> None:
 
     merged_tags = set().union(*(s.value for s in siblings))
     reconciled = a.reconcile("tags", merged_tags, [s.clock for s in siblings])
-    print(f"After reconcile on A: {[(reconciled.value, str(reconciled.clock))]}")
+    print(f"After reconcile on A: {[(sorted(reconciled.value), str(reconciled.clock))]}")
 
 
 if __name__ == "__main__":
