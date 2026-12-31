@@ -15,5 +15,5 @@
 <text class="l a6" x="24" y="184" fill="#ECE8E1"></text>
 <text class="l a7" x="24" y="202" fill="#ECE8E1">== Part 3: Concurrent Writes &amp; Sibling Reconciliation ==</text>
 <text class="l a8" x="24" y="220" fill="#ECE8E1">Concurrent siblings on A: [({&#x27;python&#x27;}, &#x27;{A:1}&#x27;), ({&#x27;distributed&#x27;}, &#x27;{B:1}&#x27;)]</text>
-<text class="l a9" x="24" y="238" fill="#ECE8E1">After reconcile on A: [({&#x27;python&#x27;, &#x27;distributed&#x27;}, &#x27;{A:2, B:1}&#x27;)]</text>
+<text class="l a9" x="24" y="238" fill="#ECE8E1">After reconcile on A: [([&#x27;distributed&#x27;, &#x27;python&#x27;], &#x27;{A:2, B:1}&#x27;)]</text>
 </svg>
