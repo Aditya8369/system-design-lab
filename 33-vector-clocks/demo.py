@@ -17,7 +17,7 @@ def part_1_clock_drift_vs_causality() -> None:
     print(f"LWW winner (by wall clock): {lww_winner[2]} (dropped B's write)")
 
     store = ReplicaStore("A")
-    v_a = store.put("cart", ["book"])
+    store.put("cart", ["book"])
     v_b = ReplicaStore("B").put("cart", ["pen"])
     store._apply("cart", v_b)
     siblings = [(s.value, str(s.clock)) for s in store.get("cart")]
@@ -42,7 +42,7 @@ def part_3_concurrent_and_reconcile() -> None:
     a = ReplicaStore("A")
     b = ReplicaStore("B")
 
-    v_a = a.put("tags", {"python"})
+    a.put("tags", {"python"})
     v_b = b.put("tags", {"distributed"})
     a._apply("tags", v_b)
     siblings = a.get("tags")
