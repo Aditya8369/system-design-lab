@@ -34,6 +34,13 @@ class ReplicaStoreTest(unittest.TestCase):
         v2 = store.put("k", "v2", context_clock=v1.clock)
         self.assertEqual(store.get("k"), [v2])
 
+    def test_put_without_context_does_not_drop_new_write(self) -> None:
+        store = ReplicaStore("A")
+        store.put("k", "v1")
+        v2 = store.put("k", "v2")
+        self.assertEqual(store.get("k"), [v2])
+        self.assertEqual(v2.clock.counts, {"A": 2})
+
     def test_concurrent_writes_preserve_siblings(self) -> None:
         a = ReplicaStore("A")
         b = ReplicaStore("B")

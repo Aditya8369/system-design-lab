@@ -72,6 +72,7 @@ class ReplicaStore:
 
     node_id: str
     _data: dict[str, list[VersionedValue]] = field(default_factory=dict)
+    _counter: int = 0
 
     def get(self, key: str) -> list[VersionedValue]:
         return list(self._data.get(key, []))
@@ -83,8 +84,10 @@ class ReplicaStore:
         context_clock: VectorClock | None = None,
     ) -> VersionedValue:
         base = context_clock if context_clock is not None else VectorClock()
-        new_clock = base.increment(self.node_id)
-        return self._apply(key, VersionedValue(value, new_clock))
+        self._counter = max(self._counter, base.counts.get(self.node_id, 0)) + 1
+        updated = dict(base.counts)
+        updated[self.node_id] = self._counter
+        return self._apply(key, VersionedValue(value, VectorClock(updated)))
 
     def _apply(self, key: str, incoming: VersionedValue) -> VersionedValue:
         existing = self._data.get(key, [])

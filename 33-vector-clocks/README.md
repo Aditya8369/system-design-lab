@@ -48,7 +48,7 @@ All in [vector_clock.py](vector_clock.py):
 
 - [`VectorClock`](vector_clock.py#L13-L58): immutable `{node_id: count}` map with `increment()`, `merge()`, and `compare()`.
 - [`VersionedValue`](vector_clock.py#L62-L66): pairs a stored value with its `VectorClock`.
-- [`ReplicaStore`](vector_clock.py#L70-L112): stores sibling lists per key, overwrites dominated versions in `_apply()`, and collapses siblings in `reconcile()`.
+- [`ReplicaStore`](vector_clock.py#L70-L115): stores sibling lists per key, never reuses its own counter, overwrites dominated versions in `_apply()`, and collapses siblings in `reconcile()`. (Keeping both writes as siblings when two clients omit context requires **Dotted Version Vectors**.)
 
 ## Run it
 
